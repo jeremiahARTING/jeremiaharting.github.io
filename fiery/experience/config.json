@@ -1,0 +1,28 @@
+{
+  "targetName": "fiery",
+  "targetWidth": 0.30000001192092896,
+  "targetAspect": 0.7509765625,
+  "plane": {
+    "width": 0.1,
+    "height": 0.1,
+    "transform": {
+      "rx": 0,
+      "ry": 0,
+      "rz": 0,
+      "sx": 2.9706947803497314,
+      "sy": 3.990339756011963,
+      "sz": 3.9728751182556152,
+      "x": 0,
+      "y": 0,
+      "z": 0.0019257068634033203
+    }
+  },
+  "video": {
+    "sha256": "d4a7c622b7787f00773ac8375edae122caa930ece2400f526405ab29f6d3e6bc",
+    "width": 384,
+    "height": 512,
+    "fps": 25,
+    "frames": 186,
+    "duration_seconds": 7.44
+  }
+}

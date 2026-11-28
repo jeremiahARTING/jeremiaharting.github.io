@@ -1,0 +1,78 @@
+{
+  "targets": [
+    {
+      "name": "fiery",
+      "type": "PLANAR",
+      "imagePath": "image-targets/fiery-experimental.png",
+      "properties": {
+        "top": 0,
+        "left": 0,
+        "width": 769,
+        "height": 1024,
+        "isRotated": false,
+        "originalWidth": 769,
+        "originalHeight": 1024
+      },
+      "metadata": {
+        "experimental": true
+      },
+      "loadAutomatically": true
+    },
+    {
+      "name": "fiery-left",
+      "type": "PLANAR",
+      "imagePath": "image-targets/fiery-left-experimental.png",
+      "properties": {
+        "top": 0,
+        "left": 0,
+        "width": 538,
+        "height": 1024,
+        "isRotated": false,
+        "originalWidth": 538,
+        "originalHeight": 1024
+      },
+      "metadata": {
+        "experimental": true
+      },
+      "loadAutomatically": true
+    },
+    {
+      "name": "fiery-right",
+      "type": "PLANAR",
+      "imagePath": "image-targets/fiery-right-experimental.png",
+      "properties": {
+        "top": 0,
+        "left": 0,
+        "width": 538,
+        "height": 1024,
+        "isRotated": false,
+        "originalWidth": 538,
+        "originalHeight": 1024
+      },
+      "metadata": {
+        "experimental": true
+      },
+      "loadAutomatically": true
+    }
+  ],
+  "crops": {
+    "fiery": {
+      "left": 0,
+      "top": 0,
+      "width": 769,
+      "height": 1024
+    },
+    "fiery-left": {
+      "left": 0,
+      "top": 0,
+      "width": 538,
+      "height": 1024
+    },
+    "fiery-right": {
+      "left": 231,
+      "top": 0,
+      "width": 538,
+      "height": 1024
+    }
+  }
+}

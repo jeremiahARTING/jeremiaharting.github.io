@@ -4,8 +4,8 @@
     {
       "id": "fiery",
       "name": "Fiery",
-      "enabled": false,
-      "destination": null,
+      "enabled": true,
+      "destination": "https://jeremiaharting.github.io/fiery/experience/",
       "message": "Fiery’s experience is being prepared. Please visit again soon."
     }
   ]

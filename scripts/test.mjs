@@ -9,7 +9,7 @@ for (const a of config.artworks) {
   assert(!ids.has(a.id)); ids.add(a.id);
   assert.equal(typeof a.enabled, 'boolean'); assert(a.name);
   assert(existsSync(`${a.id}/index.html`));
-  if(a.enabled) { const u = new URL(a.destination); assert.equal(u.protocol,'https:'); assert(!u.username && !u.password); assert.notEqual(u.hostname, 'jeremiaharting.github.io'); assert(!/(trycloudflare\.com|ngrok[^.]*\.)/i.test(u.hostname), 'Testing tunnels must not be production destinations'); }
+  if(a.enabled) { const u = new URL(a.destination); assert.equal(u.protocol,'https:'); assert(!u.username && !u.password); if (u.hostname === 'jeremiaharting.github.io') { assert.equal(u.pathname, '/'+a.id+'/experience/'); assert(!u.search && !u.hash); assert(existsSync('.'+u.pathname+'index.html')); } assert(!/(trycloudflare\.com|ngrok[^.]*\.)/i.test(u.hostname), 'Testing tunnels must not be production destinations'); }
 }
 async function run(artwork, {failure=false, search=''}={}) {
   let target;
@@ -26,5 +26,7 @@ assert.equal((await run(active,{failure:true})).target,undefined);
 assert.equal((await run({...active,destination:'javascript:alert(1)'})).target,undefined);
 assert.equal((await run({...active,destination:'https://jeremiaharting.github.io/fiery/'})).target,undefined);
 assert.equal((await run(active,{search:'?preview=1'})).target,undefined);
-assert.equal((await run(config.artworks[0])).target,undefined);
-console.log('PASS: configuration, routes, redirect, changed destination, disabled state, fetch failure, unsafe URL, loop prevention, preview, Fiery pending state');
+assert.equal((await run({...active,destination:'https://jeremiaharting.github.io/fiery/experience/'})).target,'https://jeremiaharting.github.io/fiery/experience/');
+assert.equal((await run({...active,destination:'https://jeremiaharting.github.io/other/experience/'})).target,undefined);
+assert.equal((await run(config.artworks[0])).target,config.artworks[0].enabled ? config.artworks[0].destination : undefined);
+console.log('PASS: configuration, routes, redirect, changed destination, disabled state, fetch failure, unsafe URL, loop prevention, preview, Fiery configured state');

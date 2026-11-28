@@ -1,0 +1,22 @@
+{
+  "imagePath": "image-targets/fiery_luminance.png",
+  "name": "fiery",
+  "type": "PLANAR",
+  "resources": {
+    "originalImage": "../assets/tracking-target.jpg",
+    "croppedImage": "../assets/tracking-target.jpg",
+    "thumbnailImage": "../assets/tracking-target.jpg",
+    "luminanceImage": "fiery_luminance.png"
+  },
+  "properties": {
+    "top": 0,
+    "left": 0,
+    "width": 769,
+    "height": 1024,
+    "isRotated": false,
+    "originalWidth": 769,
+    "originalHeight": 1024
+  },
+  "loadAutomatically": true,
+  "metadata": null
+}

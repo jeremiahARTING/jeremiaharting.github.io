@@ -1,0 +1,25 @@
+:root{color-scheme:dark;color:#f4e9d8;background:#13110f;font:16px system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;min-height:100dvh;overflow:hidden}
+[hidden]{display:none!important}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
+#controls{position:fixed;z-index:10;inset:0;display:grid;place-items:center;padding:max(20px,env(safe-area-inset-top)) max(24px,env(safe-area-inset-right)) max(20px,env(safe-area-inset-bottom)) max(24px,env(safe-area-inset-left));pointer-events:none;text-align:center}
+.entrance{width:min(100%,23rem)}
+#launch{transition:opacity .3s ease}
+h1{font:normal clamp(3.3rem,13vw,6rem)/1 Georgia,serif;letter-spacing:-.055em;margin:0}
+.artist{color:#d5b99a;font-size:.73rem;letter-spacing:.22em;text-transform:uppercase;margin:.8rem 0 1.6rem}
+#visitor-message{margin:.8rem auto;color:#f4e9d8;font-size:.94rem;line-height:1.5}
+.progress{display:flex;align-items:center;gap:.75rem;margin:1rem 0;color:#d5b99a;font-size:.75rem;font-variant-numeric:tabular-nums}
+progress{width:100%;height:3px;appearance:none;border:0;background:#3d3129;color:#cf8e55}
+progress::-webkit-progress-bar{background:#3d3129}
+progress::-webkit-progress-value{background:#cf8e55}
+progress::-moz-progress-bar{background:#cf8e55}
+button{pointer-events:auto;min-height:44px;padding:.65rem 1.25rem;border:1px solid #ad805e;border-radius:2px;background:#251d17;color:inherit;font:inherit}
+button:focus-visible{outline:2px solid #eab581;outline-offset:4px}
+body:not([data-state=loading]) .progress,body:not([data-state=loading]) #start{display:none}
+body:is([data-state=camera],[data-state=slow-camera],[data-state=scan],[data-state=lost],[data-state=tracked]) #controls{align-items:end}
+body:is([data-state=tracked],[data-state=lost]) #launch{opacity:0}
+body:is([data-state=camera],[data-state=slow-camera],[data-state=scan],[data-state=lost]) #visitor-message{width:fit-content;padding:.5rem .85rem;border-radius:3px;background:#13110fd9;box-shadow:0 2px 16px #0003}
+body[data-state=tracked] #visitor-message{opacity:0;transition:opacity .3s ease}
+@media (orientation:landscape) and (max-height:500px){h1{font-size:2.7rem}.artist{margin:.45rem 0 .65rem}.progress{margin:.55rem 0}}
+@media (prefers-reduced-motion:reduce){#launch,#visitor-message{transition:none!important}}

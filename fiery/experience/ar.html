@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Fiery · Jeremiah Arting</title>
+<link rel="stylesheet" href="./visitor.css">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script>
+</head>
+<body data-state="loading">
+<canvas id="feed" hidden></canvas>
+<main id="controls">
+  <div class="entrance">
+    <header id="launch"><h1>Fiery</h1><p class="artist">Jeremiah Arting</p></header>
+    <p id="visitor-message" role="status">Bringing Fiery to life…</p>
+    <div class="progress"><progress id="download" aria-label="Animation download" max="100" value="0"></progress><span id="percentage" aria-hidden="true">0%</span></div>
+    <button id="start" hidden disabled>Open camera</button>
+    <button id="try-again" hidden>Try again</button>
+  </div>
+</main>
+<div hidden><select id="version"><option value="20"></option></select><span id="active-version"></span><details><pre id="status"></pre></details><span id="loading"></span><span id="error"></span><button id="retry"></button><button id="resume"></button><a id="switch"></a></div>
+<script type="module" src="./media.js"></script>
+<script type="module" src="./camera.js"></script>
+</body>
+</html>

@@ -14,7 +14,8 @@ async function resolveArtwork() {
       return;
     }
     const destination = new URL(artwork.destination);
-    if (destination.protocol !== 'https:' || destination.username || destination.password || destination.origin === location.origin) throw new Error('Invalid destination');
+    const hostedExperience = destination.pathname === '/'+id+'/experience/' && !destination.search && !destination.hash;
+    if (destination.protocol !== 'https:' || destination.username || destination.password || (destination.origin === location.origin && !hostedExperience)) throw new Error('Invalid destination');
     const link = document.getElementById('open');
     link.href = destination.href;
     link.hidden = false;
