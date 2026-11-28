@@ -1,0 +1,12 @@
+{
+  "brand": "Jeremiah Arting",
+  "artworks": [
+    {
+      "id": "fiery",
+      "name": "Fiery",
+      "enabled": false,
+      "destination": null,
+      "message": "Fiery’s experience is being prepared. Please visit again soon."
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+import {readFileSync, writeFileSync, mkdirSync, existsSync} from 'node:fs';
+const [id, name] = process.argv.slice(2);
+if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(id || '') || !name || ['scripts','docs','backups','qr'].includes(id)) throw Error('Usage: node scripts/add-artwork.mjs slug "Artwork name"');
+const config = JSON.parse(readFileSync('artworks.json', 'utf8'));
+if (existsSync(id) || config.artworks.some(a => a.id === id)) throw Error('Identifier already exists');
+const escape = s => s.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const html = readFileSync('fiery/index.html', 'utf8').replaceAll('Fiery', escape(name));
+mkdirSync(id);
+writeFileSync(`${id}/index.html`, html);
+config.artworks.push({id, name, enabled:false, destination:null, message:'This experience is being prepared. Please visit again soon.'});
+writeFileSync('artworks.json', JSON.stringify(config, null, 2) + '\n');
+console.log(`Created /${id}/ disabled. Add its link to index.html when ready.`);
