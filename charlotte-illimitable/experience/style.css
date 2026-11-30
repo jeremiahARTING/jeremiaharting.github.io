@@ -1,0 +1,9 @@
+:root { color-scheme: dark; font: 16px system-ui; background: #17191c; color: #eee; }
+body { margin: 0; }
+#stage { position: fixed; inset: 0; overflow: hidden; isolation: isolate; }
+#stage.preview { inset: 0 0 auto; width: min(100%, 1100px); aspect-ratio: 1100 / 650; margin-inline: auto; }
+#stage canvas { display: block; }
+#controls { position: fixed; inset: auto 1rem 1rem; max-width: 28rem; padding: .9rem 1rem; background: #17191cee; border-radius: .6rem; }
+#controls h1 { margin: 0; font-size: 1.25rem; }
+button, a { font: inherit; margin-inline-end: .75rem; }
+#diagnostics { overflow: auto; max-height: 20vh; }
