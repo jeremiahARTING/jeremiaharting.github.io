@@ -13,6 +13,11 @@
     video { position: absolute; inset: 0; }
     button { font: inherit; padding: .65rem 1rem; }
     a { color: inherit; display: inline-block; padding: .65rem; }
+    video:not([data-visible]) { visibility: hidden; }
+    .loading { width: min(90%, 20rem); margin: .5rem auto 1rem; }
+    progress { width: 100%; height: .55rem; accent-color: #e0a46f; }
+    #status { margin: .2rem 0 0; min-height: 1.5em; }
+    [hidden] { display: none !important; }
   </style>
 </head>
 <body>
@@ -21,39 +26,185 @@
     <p>Jeremiah Arting</p>
     <figure>
       <img src="./assets/tracking-target.jpg" alt="Original Fiery painting">
-      <video src="./assets/Fiery-v19-optimized.webm" muted playsinline loop preload="auto" aria-label="Fiery animation"></video>
+      <video muted playsinline loop preload="auto" aria-label="Fiery animation"></video>
     </figure>
-    <button type="button" disabled>Play</button>
+    <div class="loading"><progress aria-label="Animation download" max="100"></progress><p id="status" role="status">Loading animation…</p></div>
+    <button id="play" type="button" disabled>Play</button>
+    <button id="retry" type="button" hidden>Try again</button>
     <a href="./">Back to viewing options</a>
-    <p role="status">Loading artwork…</p>
   </main>
   <script>
     const video = document.querySelector('video');
-    const button = document.querySelector('button');
-    const status = document.querySelector('[role="status"]');
-    function play() {
-      video.play().catch(() => {
-        status.textContent = video.error ? 'This browser could not play the animation.' : 'Select Play to start the animation.';
-      });
-    }
-    button.addEventListener('click', () => video.paused ? play() : video.pause());
-    video.addEventListener('playing', () => {
-      button.textContent = 'Pause';
-      status.textContent = '';
-    });
-    video.addEventListener('pause', () => { button.textContent = 'Play'; });
-    async function startWhenArtworkIsVisible() {
-      try {
-        await document.querySelector('figure img').decode();
-        await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
-        button.disabled = false;
-        status.textContent = '';
-        play();
-      } catch {
-        status.textContent = 'The artwork could not load. Reload to try again.';
+    const button = document.querySelector('#play');
+    const retry = document.querySelector('#retry');
+    const status = document.querySelector('#status');
+    const bar = document.querySelector('progress');
+    const loading = document.querySelector('.loading');
+    const image = document.querySelector('figure img');
+    const url = new URL('./assets/Fiery-v19-optimized.webm?revision=performance-1', location.href).href;
+    let objectURL, busy = false, ready = false;
+
+    function progress(received, total) {
+      if (total > 0) {
+        const percent = Math.min(100, Math.floor(100 * received / total));
+        bar.value = percent;
+        status.textContent = 'Loading animation… ' + percent + '%';
+      } else {
+        bar.removeAttribute('value');
+        status.textContent = 'Loading animation…';
       }
     }
-    startWhenArtworkIsVisible();
+    async function download(signal) {
+      let cache, response;
+      try {
+        cache = await caches.open('fiery-performance-assets-1');
+        response = await cache.match(url);
+      } catch {}
+      const cached = Boolean(response);
+      if (!response) response = await fetch(url, { signal });
+      if (!response.ok) throw Error('Animation download failed');
+      const total = Number(response.headers.get('content-length')) || 0;
+      const reader = response.body?.getReader();
+      let blob;
+      if (reader) {
+        const chunks = [];
+        let received = 0;
+        for (;;) {
+          const { value, done } = await reader.read();
+          if (done) break;
+          chunks.push(value);
+          received += value.byteLength;
+          progress(received, total);
+        }
+        blob = new Blob(chunks, { type: 'video/webm' });
+      } else {
+        blob = await response.blob();
+      }
+      if (!blob.size) throw Error('The animation download was empty');
+      if (!cached && cache) {
+        void cache.put(url, new Response(blob, { headers: {
+          'content-type': 'video/webm', 'content-length': String(blob.size)
+        }})).catch(() => {});
+      }
+      return blob;
+    }
+    function whenDecoded() {
+      return new Promise((resolve, reject) => {
+        function finish(error) {
+          clearTimeout(timer);
+          video.removeEventListener('loadeddata', frame);
+          video.removeEventListener('seeked', frame);
+          video.removeEventListener('error', fail);
+          error ? reject(error) : resolve();
+        }
+        const frame = () => { if (!video.seeking && video.readyState >= 2) finish(); };
+        const fail = () => finish(Error('Animation could not be decoded'));
+        const timer = setTimeout(fail, 20000);
+        video.addEventListener('loadeddata', frame);
+        video.addEventListener('seeked', frame);
+        video.addEventListener('error', fail, { once: true });
+        frame();
+      });
+    }
+    function warmDecoder() {
+      return new Promise(resolve => {
+        if (!video.requestVideoFrameCallback) return resolve();
+        let frames = 0, id;
+        const timer = setTimeout(finish, 1200);
+        function finish() {
+          clearTimeout(timer);
+          if (id) video.cancelVideoFrameCallback?.(id);
+          resolve();
+        }
+        function next() {
+          if (++frames >= 7 || video.paused) finish();
+          else id = video.requestVideoFrameCallback(next);
+        }
+        id = video.requestVideoFrameCallback(next);
+      });
+    }
+    async function play() {
+      try {
+        await video.play();
+        video.dataset.visible = '';
+        loading.hidden = true;
+        button.textContent = 'Pause';
+      } catch {
+        loading.hidden = false;
+        bar.hidden = true;
+        status.textContent = video.error ? 'This browser could not play the animation.' : 'Ready. Select Play to start.';
+      }
+    }
+    async function prepare() {
+      if (busy) return;
+      busy = true;
+      ready = false;
+      button.disabled = true;
+      button.textContent = 'Play';
+      retry.hidden = true;
+      bar.hidden = false;
+      loading.hidden = false;
+      delete video.dataset.visible;
+      video.pause();
+      const controller = new AbortController();
+      const timeout = setTimeout(() => controller.abort(), 180000);
+      try {
+        progress(0, 0);
+        const [blob] = await Promise.all([download(controller.signal), image.decode()]);
+        clearTimeout(timeout);
+        bar.value = 100;
+        status.textContent = 'Preparing smooth playback…';
+        if (objectURL) URL.revokeObjectURL(objectURL);
+        objectURL = URL.createObjectURL(blob);
+        video.src = objectURL;
+        video.load();
+        const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+        try {
+          if (!reduced) await video.play();
+          await whenDecoded();
+          if (!reduced) {
+            await warmDecoder();
+            video.pause();
+            if (video.currentTime > 0) video.currentTime = 0;
+            await whenDecoded();
+          }
+        } catch (error) {
+          if (error.name !== 'NotAllowedError') throw error;
+          ready = true;
+          button.disabled = false;
+          loading.hidden = false;
+          bar.hidden = true;
+          status.textContent = 'Ready. Select Play to start.';
+          return;
+        }
+        ready = true;
+        button.disabled = false;
+        if (reduced) {
+          loading.hidden = false;
+          bar.hidden = true;
+          status.textContent = 'Ready. Select Play to start.';
+        } else {
+          await play();
+        }
+      } catch {
+        controller.abort();
+        status.textContent = 'The animation couldn’t load. Try again.';
+        bar.hidden = true;
+        retry.hidden = false;
+      } finally {
+        clearTimeout(timeout);
+        busy = false;
+      }
+    }
+    button.addEventListener('click', () => {
+      if (!ready) return;
+      if (video.paused) void play();
+      else video.pause();
+    });
+    video.addEventListener('pause', () => { if (ready) button.textContent = 'Play'; });
+    retry.addEventListener('click', prepare);
+    addEventListener('pagehide', e => { if (!e.persisted && objectURL) URL.revokeObjectURL(objectURL); });
+    void prepare();
   </script>
 </body>
 </html>
