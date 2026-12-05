@@ -14,6 +14,13 @@
       "enabled": true,
       "destination": "https://jeremiaharting.github.io/charlotte-illimitable/experience/",
       "message": "The Charlotte illimitable experience is being prepared. Please visit again soon."
+    },
+    {
+      "id": "christmas-tree-2021",
+      "name": "Christmas Tree 2021",
+      "enabled": true,
+      "destination": "https://jeremiaharting.github.io/christmas-tree-2021/experience/",
+      "message": "The Christmas Tree 2021 experience is being prepared. Please visit again soon."
     }
   ]
 }

@@ -1,0 +1,7 @@
+/*
+  X-Content-Type-Options: nosniff
+  Permissions-Policy: camera=(self), microphone=()
+/external/xr/*
+  Cache-Control: public, max-age=86400
+/assets/*
+  Cache-Control: public, max-age=86400

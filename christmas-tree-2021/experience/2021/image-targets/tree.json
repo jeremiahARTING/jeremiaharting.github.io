@@ -1,0 +1,24 @@
+{
+  "imagePath": "image-targets/tree_luminance.png",
+  "name": "tree",
+  "type": "PLANAR",
+  "resources": {
+    "originalImage": "tree_original.png",
+    "croppedImage": "tree_cropped.png",
+    "thumbnailImage": "tree_thumbnail.png",
+    "luminanceImage": "tree_luminance.png"
+  },
+  "properties": {
+    "top": 0,
+    "left": 0,
+    "width": 751,
+    "height": 1024,
+    "isRotated": false,
+    "originalWidth": 751,
+    "originalHeight": 1024
+  },
+  "loadAutomatically": true,
+  "created": 1795550051460,
+  "updated": 1795550051460,
+  "metadata": null
+}

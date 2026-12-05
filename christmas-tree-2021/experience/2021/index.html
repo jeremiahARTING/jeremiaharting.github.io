@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#172b23">
+<title>Christmas Tree 2021 — Jeremiah Arting</title>
+<meta name="description" content="An augmented reality artwork by Jeremiah Arting. Scan the Christmas Tree 2021 artwork to see it light up.">
+<meta property="og:title" content="Christmas Tree 2021 — Jeremiah Arting">
+<meta property="og:type" content="website">
+<meta property="og:description" content="Scan Jeremiah Arting’s Christmas Tree 2021 artwork and watch its lights come to life.">
+<meta property="og:image:alt" content="Jeremiah Arting’s painted green Christmas tree with a gold star">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="https://jeremiaharting.github.io/christmas-tree-2021/experience/2021/image-targets/tree_original.png">
+<script type="importmap">{"imports":{"three":"./shared/vendor/three/build/three.module.js"}}</script>
+<style>
+  :root {color-scheme:dark;font-family:system-ui,sans-serif;background:#172b23;color:#f8f3e6}
+  body {margin:0} [hidden] {display:none!important}
+  canvas {position:fixed;inset:0;width:100%;height:100%}
+  #controls {position:relative;z-index:10;max-width:30rem;margin:4dvh auto;padding:1.25rem;background:#172b23ed;border-radius:1rem}
+  #launch img {width:min(10rem,45vw);display:block;border-radius:.4rem}
+  h1 {font:clamp(2rem,8vw,3rem) Georgia,serif;margin:.7em 0 .2em}
+  p {line-height:1.5} a {color:#ffdc8b}
+  button {display:block;min-height:48px;margin:1rem 0;padding:.7rem 1.1rem;border:0;border-radius:.5rem;background:#ffdc8b;color:#172b23;font:inherit;font-weight:650}
+  button:disabled {opacity:.65} footer {font-size:.75rem}
+</style>
+<canvas id="feed" hidden></canvas>
+<main id="controls">
+  <div id="launch">
+    <p><a href="../">Back to Christmas Tree</a> · <a href="./watch.html">Watch without a camera</a></p>
+    <img src="image-targets/tree_original.png" alt="The painted Christmas tree image target">
+    <h1>Christmas Tree 2021</h1>
+    <p>Augmented reality artwork by Jeremiah Arting</p>
+    <p>Open the tree image on another screen or print it. Tap Start camera, allow access, and point your rear camera at the whole tree.</p>
+    <p><a href="./image-targets/tree_original.png" target="_blank" rel="noopener">Open the tree image to view or print</a></p>
+  </div>
+  <button id="start" disabled>Start camera</button>
+  <button id="resume" hidden></button>
+  <a id="switch" hidden></a>
+  <details hidden><pre id="status"></pre></details>
+  <p id="viewer-message" role="status" hidden></p>
+  <footer>XR engine by Niantic Spatial, Inc. © 2026.
+    <a href="./external/xr/LICENSE.txt">XR Engine License Agreement and warranty disclaimer</a>.
+  </footer>
+</main>
+<script src="./camera.js" defer></script>
+</html>
+
+
+
