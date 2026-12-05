@@ -23,9 +23,9 @@
       <img src="./assets/tracking-target.jpg" alt="Original Fiery painting">
       <video src="./assets/Fiery-v19-optimized.webm" muted playsinline loop preload="auto" aria-label="Fiery animation"></video>
     </figure>
-    <button type="button">Play</button>
+    <button type="button" disabled>Play</button>
     <a href="./">Back to viewing options</a>
-    <p role="status"></p>
+    <p role="status">Loading artwork…</p>
   </main>
   <script>
     const video = document.querySelector('video');
@@ -42,7 +42,18 @@
       status.textContent = '';
     });
     video.addEventListener('pause', () => { button.textContent = 'Play'; });
-    play();
+    async function startWhenArtworkIsVisible() {
+      try {
+        await document.querySelector('figure img').decode();
+        await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+        button.disabled = false;
+        status.textContent = '';
+        play();
+      } catch {
+        status.textContent = 'The artwork could not load. Reload to try again.';
+      }
+    }
+    startWhenArtworkIsVisible();
   </script>
 </body>
 </html>

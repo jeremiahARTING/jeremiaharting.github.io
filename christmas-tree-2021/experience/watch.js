@@ -62,9 +62,12 @@ try {
     playing = !playing;
     applyPlayback();
   });
-  render(performance.now());
+  artwork.root.visible = false;
   new ResizeObserver(resize).observe(stage);
   resize();
+  await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+  artwork.root.visible = true;
+  render(performance.now());
   applyPlayback();
   playButton.hidden = false;
   status.hidden = true;

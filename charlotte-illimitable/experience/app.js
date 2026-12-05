@@ -243,9 +243,15 @@ async function start() {
     }
     renderer.setPixelRatio(Math.min(devicePixelRatio, preview ? 1.5 : 1));
     if (resize) resize();
-    let started = preview ? performance.now() : null;
-    if (preview) artwork.playBackground();
+    let started = null;
     artwork.update(0);
+    if (preview) {
+      renderer.render(scene, camera);
+      await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+      if (!cleanup) return;
+      started = performance.now();
+      artwork.playBackground();
+    }
     let lastReport = 0;
     let visible = false;
     const diagnostics = development && params.get('diagnostic') === '1' ? $('#diagnostics') : null;
