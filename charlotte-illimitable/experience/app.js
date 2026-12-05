@@ -45,7 +45,7 @@ async function loadArtwork() {
     video.playsInline = true;
     video.loop = true;
     video.preload = 'auto';
-    video.src = assets + 'background.mp4';
+    video.src = assets + 'background.mp4?rev=back-and-forth';
     videoMap = new THREE.VideoTexture(video);
     videoMap.colorSpace = THREE.SRGBColorSpace;
   }
@@ -110,12 +110,19 @@ async function loadArtwork() {
   function playBackground() {
     if (videoMap) video.play().catch(() => { videoMap?.dispose(); videoMap = undefined; });
   }
+  const lastFrame = data.frames.length - 1;
+  const cycle = Math.max(1, lastFrame * 2);
+  function sourceFrame(step) {
+    const position = ((step % cycle) + cycle) % cycle;
+    return Math.min(position, cycle - position);
+  }
   function update(elapsed) {
-    const next = frameAt(elapsed, data.fps, data.frames.length);
+    const step = frameAt(elapsed, data.fps, cycle);
+    const next = sourceFrame(step);
     if (videoMap && !video.error) {
       if (!video.paused && video.readyState >= HTMLMediaElement.HAVE_CURRENT_DATA) {
         sky.material.map = videoMap;
-        displayed = frameAt(video.currentTime * 1000, data.fps, data.frames.length);
+        displayed = sourceFrame(frameAt(video.currentTime * 1000, data.fps, cycle));
       }
       return { frame: next, displayed, dropped, width: data.width, background: 'video' };
     }
@@ -124,7 +131,7 @@ async function loadArtwork() {
       frame = next;
       const wanted = new Set([displayed]);
       for (let offset = -2; offset <= 3; offset++) {
-        wanted.add((next + offset + data.frames.length) % data.frames.length);
+        wanted.add(sourceFrame(step + offset));
       }
       for (const [index, entry] of frames) {
         if (!wanted.has(index)) {
@@ -143,7 +150,7 @@ async function loadArtwork() {
       }
     }
     for (let lag = 0; lag <= 2; lag++) {
-      const index = (frame - lag + data.frames.length) % data.frames.length;
+      const index = sourceFrame(step - lag);
       if (index === displayed) break;
       const nextMap = frames.get(index)?.map;
       if (!nextMap) continue;
