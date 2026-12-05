@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Deluge 2022 | Jeremiah Arting</title><meta name="description" content="The original Deluge animation by Jeremiah Arting, restored for the web from the 2022 Spark AR project.">
+<link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="./viewer.css"></head>
+<body><main><header><a href="/">Jeremiah Arting</a></header>
+<h1>Deluge 2022</h1><p>The original Spark AR animation, restored for the web from the painted frames.</p>
+<section id="watch" aria-label="Deluge animation">
+<div class="actions"><button id="play" disabled>Play without camera</button><button id="ar" disabled>Start camera AR</button><a href="./assets/target.jpg" target="_blank" rel="noopener">View tracking target</a><a href="./assets/target.jpg" download="Deluge-2022-tracking-target.jpg">Download target</a></div>
+<p id="status" role="status">Loading original artwork…</p>
+<canvas id="art" width="830" height="790" role="img" aria-label="Deluge, an animated painting of a storm at sea"></canvas>
+<label class="flash"><input type="checkbox" id="lightning"> Show original lightning flashes</label>
+<p class="hint">For AR, open the tracking image on another screen or print it, then point your rear camera at it or at the original painting.</p></section>
+<nav aria-label="More artwork"><a href="/">All artwork</a><a href="/deluge-solid-water/">Deluge: Solid Water prototype</a></nav></main>
+<section id="camera" hidden aria-label="Augmented reality"><canvas id="feed"></canvas><canvas id="overlay"></canvas><div id="cameraBar"><button id="close">Exit camera</button><span id="message" role="status">Starting the camera…</span></div></section>
+<script type="module" src="./viewer.js"></script></body></html>
