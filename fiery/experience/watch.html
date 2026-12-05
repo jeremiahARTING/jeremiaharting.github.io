@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Fiery · Play without AR</title>
+  <style>
+    body { margin: 0; background: #171a1d; color: white; font: 16px system-ui; text-align: center; }
+    main { padding: 1rem; }
+    h1, p { margin: 0 0 .5rem; }
+    figure { position: relative; width: min(100%, 47svh); aspect-ratio: 769 / 1024; margin: 1rem auto; }
+    img, video { display: block; width: 100%; height: 100%; }
+    video { position: absolute; inset: 0; }
+    button { font: inherit; padding: .65rem 1rem; }
+    a { color: inherit; display: inline-block; padding: .65rem; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Fiery</h1>
+    <p>Jeremiah Arting</p>
+    <figure>
+      <img src="./assets/tracking-target.jpg" alt="Original Fiery painting">
+      <video src="./assets/Fiery-v19-optimized.webm" muted playsinline loop preload="auto" aria-label="Fiery animation"></video>
+    </figure>
+    <button type="button">Play</button>
+    <a href="./">Back to viewing options</a>
+    <p role="status"></p>
+  </main>
+  <script>
+    const video = document.querySelector('video');
+    const button = document.querySelector('button');
+    const status = document.querySelector('[role="status"]');
+    function play() {
+      video.play().catch(() => {
+        status.textContent = video.error ? 'This browser could not play the animation.' : 'Select Play to start the animation.';
+      });
+    }
+    button.addEventListener('click', () => video.paused ? play() : video.pause());
+    video.addEventListener('playing', () => {
+      button.textContent = 'Pause';
+      status.textContent = '';
+    });
+    video.addEventListener('pause', () => { button.textContent = 'Play'; });
+    play();
+  </script>
+</body>
+</html>

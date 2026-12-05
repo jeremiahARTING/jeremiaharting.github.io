@@ -9,7 +9,8 @@ const stage = $('#stage');
 const params = new URLSearchParams(location.search);
 const publicBuild = document.documentElement.dataset.release === 'public';
 const development = !publicBuild && (params.has('preview') || params.get('diagnostic') === '1');
-const preview = development && params.has('preview');
+const watch = publicBuild && params.has('watch');
+const preview = watch || (development && params.has('preview'));
 const trackingParams = new URLSearchParams(publicBuild ? '' : location.search);
 if (!trackingParams.has('tracking')) trackingParams.set('tracking', 'smooth');
 const tracking = trackingOptions(trackingParams);
@@ -204,8 +205,8 @@ async function start() {
       resize = () => renderer.setSize(stage.clientWidth, stage.clientHeight);
       window.addEventListener('resize', resize);
       resize();
-      $('#view').hidden = false;
-      status('Version 17 · 3D preview');
+      if (development) document.querySelector('#view').hidden = false;
+      status(watch ? 'Playing without AR.' : 'Version 17 · 3D preview');
     } else {
       if (!(await fetch(assets + 'target.mind', { method: 'HEAD' })).ok) {
         throw new Error('The painting target has not been compiled. Use the 3D preview or compile the development target.');
@@ -250,8 +251,7 @@ async function start() {
     const diagnostics = development && params.get('diagnostic') === '1' ? $('#diagnostics') : null;
     if (diagnostics) diagnostics.hidden = false;
     renderer.setAnimationLoop(now => {
-      if (preview) artwork.group.rotation.y = Number($('#angle').value) * Math.PI / 180;
-      else {
+      if (!preview) {
         const valid = anchor.group.visible && !!mindar.controller?.trackingStates?.[0]?.isTracking;
         hold.update(valid, anchor.group.matrix, now);
         if (hold.state === 'tracked' || hold.state === 'recovering') {
@@ -277,6 +277,7 @@ async function start() {
         started = now;
         artwork.playBackground();
       }
+      if (preview && development) artwork.group.rotation.y = Number(document.querySelector('#angle').value) * Math.PI / 180;
       const frame = artwork.update(started === null ? 0 : now - started);
       renderer.render(scene, camera);
       if (diagnostics && now - lastReport >= 250) {
@@ -300,5 +301,10 @@ $('#stop').addEventListener('click', () => { cleanup?.(); status('Camera stopped
 window.addEventListener('pagehide', () => cleanup?.());
 if (preview) {
   $('#start').hidden = true;
+  if (watch) {
+    const link = document.querySelector('a[href="?watch"]');
+    link.href = './';
+    link.textContent = 'Back to viewing options';
+  }
   start();
 }

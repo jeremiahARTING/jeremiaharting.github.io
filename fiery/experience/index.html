@@ -7,6 +7,7 @@
 <title>Fiery · Jeremiah Arting</title>
 <link rel="stylesheet" href="./visitor.css">
 <script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script>
+<style>.watch-link { display: inline-block; margin-block: .75rem; color: inherit; pointer-events: auto; }body:is([data-state=camera],[data-state=slow-camera],[data-state=scan],[data-state=lost],[data-state=tracked]) .watch-link { display: none; }</style>
 </head>
 <body data-state="loading">
 <canvas id="feed" hidden></canvas>
@@ -15,7 +16,8 @@
     <header id="launch"><h1>Fiery</h1><p class="artist">Jeremiah Arting</p></header>
     <p id="visitor-message" role="status">Bringing Fiery to life…</p>
     <div class="progress"><progress id="download" aria-label="Animation download" max="100" value="0"></progress><span id="percentage" aria-hidden="true">0%</span></div>
-    <button id="start" hidden disabled>Open camera</button>
+    <button id="start" hidden disabled>Start AR</button>
+    <a class="watch-link" href="./watch.html">Play without AR</a>
     <button id="try-again" hidden>Try again</button>
   </div>
 </main>
