@@ -45,7 +45,7 @@ async function loadArtwork() {
     video.playsInline = true;
     video.loop = true;
     video.preload = 'auto';
-    video.src = assets + 'background.mp4?rev=back-and-forth';
+    video.src = assets + 'background-forward-reverse.mp4';
     videoMap = new THREE.VideoTexture(video);
     videoMap.colorSpace = THREE.SRGBColorSpace;
   }
